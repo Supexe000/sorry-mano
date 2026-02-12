@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mano Jaan ❤️</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Background Elements -->
+    <div class="stars"></div>
+    <div class="clouds"></div>
+
+    <!-- Audio Control -->
+    <div class="music-control" onclick="toggleMusic()">
+        <i class="fas fa-music"></i>
+    </div>
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-piano-235.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Project Container -->
+    <div class="container">
+
+        <!-- Scene 1: Landing Page -->
+        <div class="scene active" id="scene-1">
+            <h1 class="title">For Mano Jaan ❤️</h1>
+            <p class="subtitle">A heartfelt apology from the depth of my heart.</p>
+            <button class="btn-start" onclick="nextScene()">Start ❤️</button>
+            <div class="floating-hearts">
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+
+        <!-- Scene 2: The Storm -->
+        <div class="scene" id="scene-2">
+            <div class="storm-container" onclick="clearStorm()">
+                <i class="fas fa-cloud-showers-heavy storm-icon"></i>
+                <p class="instruction">(Tap the cloud to clear the storm)</p>
+            </div>
+            <div class="message hidden" id="msg-2">
+                <p class="text">Mano jaan, sometimes my anger speaks faster than my heart 😔<br>I end up saying things
+                    I don’t truly mean. You never deserve my frustration, babe 🥺</p>
+                <button class="btn-next" onclick="nextScene()">I understand ❤️</button>
+            </div>
+        </div>
+
+        <!-- Scene 3: The Heart -->
+        <div class="scene" id="scene-3">
+            <div class="heart-container" onclick="beatHeart()">
+                <i class="fas fa-heart main-heart"></i>
+                <p class="instruction">(Tap the heart to feel it beat)</p>
+            </div>
+            <div class="message hidden" id="msg-3">
+                <p class="text">Cutie patootie 💕 you’re not just someone I love, you’re my comfort and my calm.<br>I
+                    may not be perfect, but I want to be better for you 💛</p>
+                <button class="btn-next" onclick="nextScene()">My Love 💛</button>
+            </div>
+        </div>
+
+        <!-- Scene 4: Memory Lane -->
+        <div class="scene" id="scene-4">
+            <div class="carousel">
+                <div class="slide active">
+                    <i class="fas fa-smile-beam memory-icon"></i>
+                    <p>Cutie pie 🥺 I remember your smile, your laugh...</p>
+                </div>
+                <div class="slide">
+                    <i class="fas fa-laugh-squint memory-icon"></i>
+                    <p>...even your cute little angry face.</p>
+                </div>
+                <div class="slide">
+                    <i class="fas fa-heart-broken memory-icon"></i>
+                    <p>You’re my favorite person, and I never want to be the reason you feel sad 💔</p>
+                </div>
+                <div class="carousel-controls">
+                    <button class="btn-prev" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+                    <button class="btn-next-slide" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <button class="btn-next hidden" id="btn-scene-4" onclick="nextScene()">I Promise 💛</button>
+        </div>
+
+        <!-- Scene 5: Promise Zone -->
+        <div class="scene" id="scene-5">
+            <h2 class="scene-title">My Promises to You 💛</h2>
+            <div class="checklist">
+                <div class="checkbox-item" onclick="toggleCheck(this)">
+                    <div class="box"><i class="fas fa-check"></i></div>
+                    <p>Control my anger 😤 -> 😌</p>
+                </div>
+                <div class="checkbox-item" onclick="toggleCheck(this)">
+                    <div class="box"><i class="fas fa-check"></i></div>
+                    <p>Listen with patience 👂</p>
+                </div>
+                <div class="checkbox-item" onclick="toggleCheck(this)">
+                    <div class="box"><i class="fas fa-check"></i></div>
+                    <p>Always communicate calmly 💬</p>
+                </div>
+            </div>
+            <div class="message hidden" id="msg-5">
+                <p class="text">Babe 💛 I don’t want to be the guy who just says sorry — I want to actually
+                    change.<br>I’m learning to control my reactions, to be calmer and more patient 🫶</p>
+                <button class="btn-next" onclick="nextScene()">I Believe You 🫶</button>
+            </div>
+        </div>
+
+        <!-- Scene 6: Final Apology -->
+        <div class="scene" id="scene-6">
+            <div class="card">
+                <div class="card-content">
+                    <h2>Mano Jaan ❤️</h2>
+                    <p>I’m deeply and truly sorry.</p>
+                    <p>My love for you is not just words — I’ll prove it with my actions.</p>
+                    <p>You’re my choice, not just a habit.</p>
+                    <p>And I never want to lose my choice.</p>
+                    <p class="final-plea">Please forgive me, cutie patootie 🥹💕</p>
+                    <div class="actions">
+                        <button class="btn-primary" onclick="alert('Yay! ❤️ I love you!')">I Forgive You 💖</button>
+                        <button class="btn-secondary"
+                            onclick="location.href='mailto:?subject=I%20Forgive%20You%20❤️&body=I%20love%20you%20too!'">Send
+                            Love 💌</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
